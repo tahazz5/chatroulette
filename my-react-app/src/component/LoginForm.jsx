@@ -1,7 +1,7 @@
 // components/LoginForm.js
 import React, { useState } from 'react';
 import { Eye, EyeOff, Mail, Lock, Video } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from './AuthContext';
 
 const LoginForm = ({ onToggleForm }) => {
   const [email, setEmail] = useState('');
@@ -22,7 +22,7 @@ const LoginForm = ({ onToggleForm }) => {
       if (!result.success) {
         setError(result.error);
       }
-    } catch (err) {
+    } catch {
       setError('Erreur de connexion');
     } finally {
       setIsLoading(false);
@@ -32,16 +32,16 @@ const LoginForm = ({ onToggleForm }) => {
   return (
     <div className="w-full max-w-md">
       <div className="text-center mb-8">
-        <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
+        <div className="w-16 h-16 bg-linear-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
           <Video size={32} className="text-white" />
         </div>
         <h2 className="text-3xl font-bold text-white mb-2">Connexion</h2>
         <p className="text-gray-300">Accédez à votre compte ChatRoulette</p>
       </div>
 
-      <div className="bg-black bg-opacity-30 backdrop-blur-sm rounded-xl border border-white border-opacity-20 p-8">
+      <div className="bg-black/30 backdrop-blur-sm rounded-xl border border-white/20 p-8">
         {error && (
-          <div className="bg-red-500 bg-opacity-20 border border-red-500 text-red-200 px-4 py-3 rounded-lg mb-6">
+          <div className="bg-red-500/20 border border-red-500 text-red-200 px-4 py-3 rounded-lg mb-6">
             {error}
           </div>
         )}
@@ -91,7 +91,7 @@ const LoginForm = ({ onToggleForm }) => {
           <button
             onClick={handleSubmit}
             disabled={isLoading || !email || !password}
-            className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-lg transition-all transform hover:scale-105"
+            className="w-full bg-linear-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-lg transition-all transform hover:scale-105"
           >
             {isLoading ? (
               <div className="flex items-center justify-center">

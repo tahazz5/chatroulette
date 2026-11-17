@@ -7,11 +7,16 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "server": "node server/index.js"
   },
   "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "lucide-react": "^1.74.0",
     "react": "^19.1.1",
-    "react-dom": "^19.1.1"
+    "react-dom": "^19.1.1",
+    "tailwindcss": "^4.3.5",
+    "ws": "^8.23.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.33.0",

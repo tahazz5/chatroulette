@@ -1,13 +1,10 @@
+import AuthApp from './component/AuthApp';
+import { AuthProvider } from './component/AuthProvider';
 
-// App.js
-import React from 'react';
-import AuthApp from './components/AuthApp';
-
-const App = () => {
+export default function App() {
   return (
+    <AuthProvider>
       <AuthApp />
-
+    </AuthProvider>
   );
-};
-
-export default App;
+}
